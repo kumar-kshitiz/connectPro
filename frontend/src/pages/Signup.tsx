@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Mail, Lock, User, Eye, EyeOff } from 'lucide-react';
+import axios from "axios";
 
 const Auth = () => {
 
@@ -23,10 +24,18 @@ const Auth = () => {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async(e: React.FormEvent) => {
     e.preventDefault();
+    try{
+      const response = await axios.post("http://localhost:3001/auth/signup",formData);
+      console.log(response.data);
+      navigate("/feed");
+    }
+    catch(e){
+      console.log("Error: ",e);
+    }
     // Handle form submission here
-    console.log('Form submitted:', formData);
+    // console.log('Form submitted:', formData);
   };
   const navigate = useNavigate();
   
