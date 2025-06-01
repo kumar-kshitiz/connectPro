@@ -29,7 +29,7 @@ const Auth = () => {
     try{
       const response = await axios.post("http://localhost:3001/auth/signup",formData);
       console.log(response.data);
-      navigate("/feed");
+      navigate("/feed",{replace:true});
     }
     catch(e){
       console.log("Error: ",e);
@@ -158,20 +158,7 @@ const Auth = () => {
                   />
                 </div>
             </div>
-           
-
-            
-            <div className="flex items-center justify-between">
-                <label className="flex items-center">
-                  <input type="checkbox" className="rounded border-gray-300 text-purple-600 focus:ring-purple-500" />
-                  <span className="ml-2 text-sm text-gray-600">Remember me</span>
-                </label>
-                <button type="button" className="text-sm text-purple-600 hover:text-purple-800">
-                  Forgot password?
-                </button>
-            </div>
-         
-
+                   
             <Button 
               type="submit" 
               className="w-full h-12 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-medium transition-all duration-200 transform hover:scale-105"

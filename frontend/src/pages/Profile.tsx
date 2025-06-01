@@ -2,7 +2,7 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import { Mail, User } from 'lucide-react';
-
+// import cookies
 const Profile = () => {
   return (
     <div className="min-h-screen bg-gray-50">

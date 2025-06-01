@@ -9,7 +9,6 @@ import MyNetwork from "./pages/MyNetwork";
 import Profile from "./pages/Profile";
 import Jobs from "./pages/Jobs";
 import Messages from "./pages/Messages";
-import Auth from "./pages/Auth";
 import Signin from "./pages/Signin";
 import Signup from "./pages/Signup";
 import NotFound from "./pages/NotFound";
@@ -29,7 +28,6 @@ const App = () => (
           <Route path="/profile" element={<Profile />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/messages" element={<Messages />} />
-          <Route path="/auth" element={<Auth />} />
           <Route path="/auth/signin" element={<Signin />} />
           <Route path="/auth/signup" element={<Signup />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

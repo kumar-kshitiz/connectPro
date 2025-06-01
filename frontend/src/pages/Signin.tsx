@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import axios from 'axios';
 
-const Auth = () => {
+const Signin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
@@ -23,9 +23,11 @@ const Auth = () => {
   const handleSubmit = async(e: React.FormEvent) => {
     e.preventDefault();
     try{
-      const response = await axios.post("http://localhost:3001/auth/signin",formData);
+      const response = await axios.post("http://localhost:3001/auth/signin",formData,
+        {withCredentials:true}
+      );
       console.log(response.data);
-      navigate("/feed");
+      navigate("/feed",{replace:true});
     }
     catch(e){
       console.log("Error: ",e);
@@ -175,4 +177,4 @@ const Auth = () => {
   );
 };
 
-export default Auth;
+export default Signin;
