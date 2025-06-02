@@ -1,22 +1,26 @@
-
 import React, { useState } from 'react';
 
-interface Post {
-  id: number;
-  author: string;
-  role: string;
+const defaultAvatar = "https://t4.ftcdn.net/jpg/05/11/55/91/360_F_511559113_UTxNAE1EP40z1qZ8hIzGNrB0LwqwjruK.jpg";
+
+export interface Post {
   avatar: string;
-  content: string;
-  image?: string;
+  userId: string;
+  contentText: string;
+  mediaUrls?: string[];
+  mediaTypes: ('text' | 'media' | 'job' | 'article' | 'image' | 'video')[];
+  comment: string;
   likes: number;
-  comments: number;
-  shares: number;
-  time: string;
+  dislikes: number;
+  author?: string;
+  role?: string;
+  time?: string;
+  comments?: number;
+  shares?: number;
 }
 
 interface PostCardProps {
   post: Post;
-}
+};
 
 const PostCard: React.FC<PostCardProps> = ({ post }) => {
   const [liked, setLiked] = useState(false);
@@ -32,31 +36,47 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
       <div className="p-6">
         <div className="flex items-start space-x-4">
           <img
-            src={post.avatar}
-            alt={post.author}
+            src={post.avatar || defaultAvatar}
+            alt="avatar"
             className="w-12 h-12 rounded-full object-cover"
           />
           <div className="flex-1">
             <div className="flex items-center space-x-2">
-              <h3 className="font-semibold text-gray-900">{post.author}</h3>
+              <h3 className="font-semibold text-gray-900">{post.userId || 'Unknown User'}</h3>
               <span className="text-gray-500">•</span>
-              <span className="text-sm text-gray-500">{post.time}</span>
+              <span className="text-sm text-gray-500">{post.time || 'Just now'}</span>
             </div>
-            <p className="text-sm text-gray-600">{post.role}</p>
+            <p className="text-sm text-gray-600">{post.role || 'User'}</p>
           </div>
         </div>
 
         <div className="mt-4">
-          <p className="text-gray-800 leading-relaxed">{post.content}</p>
+          <p className="text-gray-800 leading-relaxed">{post.contentText}</p>
         </div>
 
-        {post.image && (
-          <div className="mt-4 rounded-xl overflow-hidden">
-            <img
-              src={post.image}
-              alt="Post content"
-              className="w-full h-64 object-cover"
-            />
+        {/* Display media */}
+        {post.mediaUrls && post.mediaUrls.length > 0 && (
+          <div className="mt-4 rounded-xl overflow-hidden space-y-4">
+            {post.mediaUrls.map((url, index) => {
+              const type = post.mediaTypes[index];
+              if (type === 'video') {
+                return (
+                  <video key={index} controls className="w-full rounded-xl">
+                    <source src={url} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                );
+              } else {
+                return (
+                  <img
+                    key={index}
+                    src={url}
+                    alt={`media-${index}`}
+                    className="w-full h-64 object-cover rounded-xl"
+                  />
+                );
+              }
+            })}
           </div>
         )}
 
@@ -64,8 +84,8 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
           <div className="flex items-center justify-between text-sm text-gray-500 mb-3">
             <span>{likes} likes</span>
             <div className="flex space-x-4">
-              <span>{post.comments} comments</span>
-              <span>{post.shares} shares</span>
+              <span>{post.comments || 0} comments</span>
+              <span>{post.shares || 0} shares</span>
             </div>
           </div>
 
@@ -78,9 +98,7 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
                   : 'hover:bg-gray-50 text-gray-600'
               }`}
             >
-              <span className={liked ? '❤️' : '🤍'}>
-                {liked ? '❤️' : '👍'}
-              </span>
+              <span>{liked ? '❤️' : '👍'}</span>
               <span className="font-medium">Like</span>
             </button>
 

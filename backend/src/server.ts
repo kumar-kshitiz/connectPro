@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
 import authRoutes from '../routes/auth.route';
+import postRoutes from '../routes/post.routes';
 
 dotenv.config();
 
@@ -29,7 +30,8 @@ app.get('/', (_req, res) => {
 });
 
 app.use('/auth', authRoutes);
+app.use('/',postRoutes);
 
 app.listen(3001, () => {
   console.log(chalk.green("Server is running on port 3001"));
-});
+}); 
