@@ -22,7 +22,7 @@ export const signin = async (req: Request, res: Response) => {
   const token = jwt.sign(
     { userId: user._id, email: user.email },
     process.env.JWT_SECRET as string,
-    { expiresIn: "1h" }
+    { expiresIn: "24h" }
   );
 
   res.cookie("token", token, {
@@ -56,10 +56,25 @@ export const signup = async (req: Request, res: Response) => {
 
     const newUser = new User({ firstName, lastName, email, password: hashedPassword });
     await newUser.save();
+   
+    const token = jwt.sign(
+      { userId: newUser._id, email: newUser.email },
+      process.env.JWT_SECRET as string,
+      { expiresIn: "24h" }
+    );
+  
+    res.cookie("token", token, {
+      httpOnly: false,
+      secure: false,
+      sameSite: 'lax',
+      maxAge: 3600000
+    });
+    // res.cookie("testCookie", "hello", { httpOnly: false });
+    // res.status(200).json({ message: "test cookie set" });
 
-    return res.status(201).json({ message: 'User registered successfully' });
+    return res.status(200).json({  message: 'User registered successfully' });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ message: 'Server error' });
-  }
+  } 
 };

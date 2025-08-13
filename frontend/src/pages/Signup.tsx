@@ -27,7 +27,9 @@ const Auth = () => {
   const handleSubmit = async(e: React.FormEvent) => {
     e.preventDefault();
     try{
-      const response = await axios.post("http://localhost:3001/auth/signup",formData);
+      const response = await axios.post("http://localhost:3001/auth/signup",formData,
+        {withCredentials:true}
+      );
       console.log(response.data);
       navigate("/feed",{replace:true});
     }

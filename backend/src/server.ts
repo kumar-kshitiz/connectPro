@@ -31,7 +31,7 @@ app.get('/', (_req, res) => {
 
 app.use('/auth', authRoutes);
 app.use('/',postRoutes);
-
+  
 app.listen(3001, () => {
   console.log(chalk.green("Server is running on port 3001"));
 }); 
