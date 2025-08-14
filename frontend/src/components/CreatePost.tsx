@@ -54,7 +54,7 @@ const CreatePost: React.FC<CreatePostProps> = ({ onCreatePost }) => {
       },{
         withCredentials: true
       });
-
+      // console.log(post.data);
       onCreatePost({
         contentText: content.trim(),
         mediaUrls,

@@ -4,10 +4,13 @@ const defaultAvatar = "https://t4.ftcdn.net/jpg/05/11/55/91/360_F_511559113_UTxN
 
 export interface Post {
   avatar: string;
-  userId: string;
+  // firstName:string,
+  // _id:string,
+  // userId: string;
   contentText: string;
   mediaUrls?: string[];
   mediaTypes: ('text' | 'media' | 'job' | 'article' | 'image' | 'video')[];
+  createdAt: Date;
   comment: string;
   likes: number;
   dislikes: number;
@@ -16,6 +19,14 @@ export interface Post {
   time?: string;
   comments?: number;
   shares?: number;
+
+  userId: {
+    _id: string;
+    firstName: string;
+    lastName?: string;
+    // avatar?: string;
+    // role?: string;
+  };
 }
 
 interface PostCardProps {
@@ -42,9 +53,10 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
           />
           <div className="flex-1">
             <div className="flex items-center space-x-2">
-              <h3 className="font-semibold text-gray-900">{post.userId || 'Unknown User'}</h3>
+              <h3 className="font-semibold text-gray-900">{post.userId.firstName || 'Unknown User'}</h3>
               <span className="text-gray-500">•</span>
-              <span className="text-sm text-gray-500">{post.time || 'Just now'}</span>
+              <span className="text-sm text-gray-500">{post.createdAt? new Date(post.createdAt).toLocaleString()
+               :'Just now'}</span>
             </div>
             <p className="text-sm text-gray-600">{post.role || 'User'}</p>
           </div>

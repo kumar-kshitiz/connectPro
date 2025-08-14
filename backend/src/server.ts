@@ -4,8 +4,8 @@ import cors from 'cors';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
-import authRoutes from '../routes/auth.route';
-import postRoutes from '../routes/post.routes';
+import authRoutes from './routes/auth.route';
+import postRoutes from './routes/post.routes';
 
 dotenv.config();
 
